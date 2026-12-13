@@ -1,0 +1,107 @@
+%% schedescuola.sty
+%% Package personale per creare schede didattiche (scuole medie)
+%% Autore: <il tuo nome>
+%% Licenza: LPPL 1.3c (vedi README)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{schedescuola}[2026/12/13 v1.0 Schede didattiche per scuole medie]
+
+%% ------------------------------------------------------------
+%% Pacchetti richiesti
+%% ------------------------------------------------------------
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{tikz}        % per i quadratini della scelta multipla, la retta numerica e il quadrettato
+\RequirePackage{geometry}
+\RequirePackage{changepage}  % per \rettaZ (ambiente adjustwidth)
+
+%% ------------------------------------------------------------
+%% Geometria di pagina ragionevole per una scheda stampabile
+%% ------------------------------------------------------------
+\geometry{a4paper, margin=2cm}
+
+%% ------------------------------------------------------------
+%% 1. SPAZI PER LE RISPOSTE
+%% ------------------------------------------------------------
+%% Spazio per la risposta: \rispondi oppure \rispondi[3] per 3 righe
+\newcommand{\rispondi}[1][1]{%
+  \par\vspace{4pt}
+  \foreach \n in {1,...,#1}{\hrulefill\\[14pt]}%
+}
+% \foreach richiede pgffor (incluso da tikz), quindi è già disponibile
+
+%% Spazio per il calcolo (riquadro vuoto)
+\newcommand{\spaziocalcolo}[1][3cm]{%
+  \begin{center}
+    \fbox{\begin{minipage}[t][#1][t]{0.9\linewidth}\ \end{minipage}}
+  \end{center}
+}
+
+%% ------------------------------------------------------------
+%% 2. SCELTA MULTIPLA
+%% Ambiente "sceltamultipla": ogni \item diventa una casella ☐ + testo
+%% ------------------------------------------------------------
+\newcommand{\casella}{\tikz[baseline=-0.6ex]\draw[rounded corners=1pt] (0,0) rectangle (0.35,0.35);\ }
+\newenvironment{sceltamultipla}
+  {\begin{list}{\casella}{\leftmargin=1.2cm \itemsep=6pt \topsep=4pt}}
+  {\end{list}}
+
+%% ------------------------------------------------------------
+%% 3. NOTAZIONE MATEMATICA DI BASE (livello scuola media)
+%% ------------------------------------------------------------
+\newcommand{\dis}[2]{\dfrac{#1}{#2}}                 % frazione grande: \dis{3}{4}
+\newcommand{\radq}[1]{\sqrt{#1}}                      % radice quadrata rapida
+\newcommand{\gradi}{^{\circ}}                         % simbolo di grado: 90\gradi
+\newcommand{\perimetro}{\mathit{P}}
+\newcommand{\area}{\mathit{A}}
+\newcommand{\percento}[1]{#1\,\%}
+
+%% Insiemi numerici
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+%% Freccia rapida (usata anche in \funz)
+\providecommand{\ra}{\rightarrow}
+
+%% Notazione funzione: R -> R, x |-> ...
+\newcommand{\funz}{\R\ra\R,\ \mathrm{x}\mapsto}
+
+%% ------------------------------------------------------------
+%% 4. RETTA NUMERICA (asse da -10 a 10)
+%% Disegna una retta orientata con tacche numerate, utile per
+%% esercizi su numeri relativi, disequazioni, insiemi numerici.
+%% ------------------------------------------------------------
+\newcommand{\rettaZ}{%
+  \bigskip\bigskip\bigskip\bigskip
+  \begin{adjustwidth}{-3.2cm}{-1cm}
+    \begin{tikzpicture}
+      \draw[latex-latex] (-10.5,0) -- (10.5,0);
+      \foreach \x in {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10}
+        \draw[shift={(\x,0)},color=black] (0pt,3pt) -- (0pt,-3pt) node[below] {$\x$};
+    \end{tikzpicture}
+  \end{adjustwidth}
+  \bigskip\bigskip\bigskip\bigskip
+}
+
+%% ------------------------------------------------------------
+%% 5. RETICOLO QUADRETTATO
+%% Uso: \quadrettato{<numero di righe>}
+%% Disegna un reticolo largo quanto il blocco di testo (\linewidth),
+%% con quadretti di lato 0.5 cm, utile per disegni, grafici, geometria.
+%% ------------------------------------------------------------
+\newcommand{\quadrettato}[1]{%
+  \begingroup
+  \setlength{\unitlength}{0.5cm}% lato del quadretto
+  \pgfmathsetmacro{\ncols}{\linewidth/0.5cm}% numero di colonne che riempiono la riga
+  \noindent
+  \begin{tikzpicture}
+    \draw[step=0.5cm, gray!50, very thin] (0,0) grid (\ncols*0.5cm, #1*0.5cm);
+    \draw[black] (0,0) rectangle (\ncols*0.5cm, #1*0.5cm);
+  \end{tikzpicture}
+  \endgroup
+}
+
+\endinput
