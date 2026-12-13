@@ -1,15 +1,13 @@
 # schedescuola
 
 Package LaTeX personale per creare **schede didattiche per le scuole medie**:
-spazi per le risposte, scelta multipla, notazione matematica di base,
-retta numerica e reticolo quadrettato.
+scelta multipla, notazione matematica di base, retta numerica e reticolo
+quadrettato.
 
 ## Cosa contiene
 
 | Comando / ambiente | A cosa serve |
 |---|---|
-| `\rispondi[n]` | Righe vuote per la risposta (default 1 riga) |
-| `\spaziocalcolo[altezza]` | Riquadro vuoto per i calcoli |
 | `sceltamultipla` (ambiente) | Lista con quadratini ☐ per esercizi a scelta multipla |
 | `\dis{a}{b}` | Frazione grande `\dfrac{a}{b}` |
 | `\radq{x}` | Radice quadrata rapida |
@@ -83,7 +81,6 @@ funzionerà perché il file si trova nella stessa cartella del tuo `.tex`.
 \begin{document}
 
 Calcola $\dis{3}{4} + \dis{1}{2}$.
-\rispondi[2]
 
 \rettaZ
 
@@ -106,10 +103,12 @@ texhash "$(kpsewhich -var-value=TEXMFHOME)"
 
 ## Licenza
 
-Distribuito con licenza [LPPL 1.3c](https://www.latex-project.org/lppl/) —
-la licenza standard per i package LaTeX. Significa che chiunque può usarlo,
-modificarlo e ridistribuirlo liberamente, a patto di rinominarlo se distribuisce
-una versione modificata in modo incompatibile.
+Copyright (C) 2026 MitchAloha.
+
+Distribuito con licenza [LPPL 1.3c](https://www.latex-project.org/lppl/) (vedi
+il file `LICENSE`) — la licenza standard per i package LaTeX. Significa che
+chiunque può usarlo, modificarlo e ridistribuirlo liberamente, a patto di
+rinominarlo se distribuisce una versione modificata in modo incompatibile.
 
 ## Contribuire
 

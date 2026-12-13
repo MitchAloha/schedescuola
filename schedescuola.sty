@@ -1,7 +1,22 @@
 %% schedescuola.sty
 %% Package personale per creare schede didattiche (scuole medie)
-%% Autore: <il tuo nome>
-%% Licenza: LPPL 1.3c (vedi README)
+%%
+%% Copyright (C) 2026 MitchAloha
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   https://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainer of this work is MitchAloha.
+%%
+%% This work consists of the files schedescuola.sty, esempio.tex,
+%% README.md, install.sh and LICENSE.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{schedescuola}[2026/12/13 v1.0 Schede didattiche per scuole medie]
@@ -22,24 +37,7 @@
 \geometry{a4paper, margin=2cm}
 
 %% ------------------------------------------------------------
-%% 1. SPAZI PER LE RISPOSTE
-%% ------------------------------------------------------------
-%% Spazio per la risposta: \rispondi oppure \rispondi[3] per 3 righe
-\newcommand{\rispondi}[1][1]{%
-  \par\vspace{4pt}
-  \foreach \n in {1,...,#1}{\hrulefill\\[14pt]}%
-}
-% \foreach richiede pgffor (incluso da tikz), quindi è già disponibile
-
-%% Spazio per il calcolo (riquadro vuoto)
-\newcommand{\spaziocalcolo}[1][3cm]{%
-  \begin{center}
-    \fbox{\begin{minipage}[t][#1][t]{0.9\linewidth}\ \end{minipage}}
-  \end{center}
-}
-
-%% ------------------------------------------------------------
-%% 2. SCELTA MULTIPLA
+%% 1. SCELTA MULTIPLA
 %% Ambiente "sceltamultipla": ogni \item diventa una casella ☐ + testo
 %% ------------------------------------------------------------
 \newcommand{\casella}{\tikz[baseline=-0.6ex]\draw[rounded corners=1pt] (0,0) rectangle (0.35,0.35);\ }
@@ -48,7 +46,7 @@
   {\end{list}}
 
 %% ------------------------------------------------------------
-%% 3. NOTAZIONE MATEMATICA DI BASE (livello scuola media)
+%% 2. NOTAZIONE MATEMATICA DI BASE (livello scuola media)
 %% ------------------------------------------------------------
 \newcommand{\dis}[2]{\dfrac{#1}{#2}}                 % frazione grande: \dis{3}{4}
 \newcommand{\radq}[1]{\sqrt{#1}}                      % radice quadrata rapida
@@ -67,10 +65,10 @@
 \providecommand{\ra}{\rightarrow}
 
 %% Notazione funzione: R -> R, x |-> ...
-\newcommand{\funz}{\R\ra\R,\ \mathrm{x}\mapsto}
+\newcommand{\funz}{\R\ra\R,\ x\mapsto}
 
 %% ------------------------------------------------------------
-%% 4. RETTA NUMERICA (asse da -10 a 10)
+%% 3. RETTA NUMERICA (asse da -10 a 10)
 %% Disegna una retta orientata con tacche numerate, utile per
 %% esercizi su numeri relativi, disequazioni, insiemi numerici.
 %% ------------------------------------------------------------
@@ -87,7 +85,7 @@
 }
 
 %% ------------------------------------------------------------
-%% 5. RETICOLO QUADRETTATO
+%% 4. RETICOLO QUADRETTATO
 %% Uso: \quadrettato{<numero di righe>}
 %% Disegna un reticolo largo quanto il blocco di testo (\linewidth),
 %% con quadretti di lato 0.5 cm, utile per disegni, grafici, geometria.
